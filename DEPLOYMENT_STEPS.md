@@ -336,7 +336,7 @@ git log $(git describe --tags --abbrev=0)..HEAD --pretty=format:"%s" | grep -v -
 
 ## How CHANGELOG Generation Works
 
-The `npm run release` command uses **standard-version** (or **release-it**) which automatically generates the CHANGELOG based on your commit messages.
+The `npm run release` command uses **commit-and-tag-version** (the actively maintained fork of `standard-version`) which automatically generates the CHANGELOG based on your commit messages.
 
 ### Conventional Commits Format
 Your commits must follow the Conventional Commits specification:
