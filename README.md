@@ -32,28 +32,28 @@ A dynamic route composition system for Express.js applications that automaticall
     + [Route Priority Rules](#route-priority-rules)
     + [Common Use Cases](#common-use-cases)
     + [Middleware Priority Support](#middleware-priority-support)
-      - [Traditional Middleware (Backward Compatible)](#traditional-middleware-backward-compatible)
-      - [Priority-Based Middleware (Optional Enhancement)](#priority-based-middleware-optional-enhancement)
-      - [Mixed Format Support](#mixed-format-support)
-      - [Cross-Hierarchy Execution Order](#cross-hierarchy-execution-order)
-      - [Priority Rules](#priority-rules)
+      + [Traditional Middleware (Backward Compatible)](#traditional-middleware-backward-compatible)
+      + [Priority-Based Middleware (Optional Enhancement)](#priority-based-middleware-optional-enhancement)
+      + [Mixed Format Support](#mixed-format-support)
+      + [Cross-Hierarchy Execution Order](#cross-hierarchy-execution-order)
+      + [Priority Rules](#priority-rules)
 - [API](#api)
   * [Functions](#functions)
-  * [loadModule(modulePath) ⇒ Promise.&lt;any&gt; \| any](#loadmodulemodulepath-%E2%87%92-promiseltanygt--any)
-  * [isMiddlewareFile(entry) ⇒ boolean](#ismiddlewarefileentry-%E2%87%92-boolean)
-  * [autoBox(ary) ⇒ Array](#autoboxary-%E2%87%92-array)
-  * [replaceUrlPlaceholders(urlPath) ⇒ string](#replaceurlplaceholdersurlpath-%E2%87%92-string)
-  * [isPlaceholder(urlPath) ⇒ boolean](#isplaceholderurlpath-%E2%87%92-boolean)
+  * [loadModule(modulePath) ⇒ Promise.&lt;any&gt; \| any](#loadmodulemodulepath-promiseany-any)
+  * [isMiddlewareFile(entry) ⇒ boolean](#ismiddlewarefileentry-boolean)
+  * [autoBox(ary) ⇒ Array](#autoboxary-array)
+  * [replaceUrlPlaceholders(urlPath) ⇒ string](#replaceurlplaceholdersurlpath-string)
+  * [isPlaceholder(urlPath) ⇒ boolean](#isplaceholderurlpath-boolean)
   * [validatePath(path)](#validatepathpath)
-  * [joinUrlPaths(base, segment) ⇒ string](#joinurlpathsbase-segment-%E2%87%92-string)
-  * [parseDirectoryPriority(dirName) ⇒ Object](#parsedirectoryprioritydirname-%E2%87%92-object)
-  * [normalizeMiddlewarePriority(middleware, sourceIndex, sourcePath) ⇒ Array](#normalizemiddlewareprioritymiddleware-sourceindex-sourcepath-%E2%87%92-array)
-  * [sortMiddlewareFunctions(middlewareArray) ⇒ Array](#sortmiddlewarefunctionsmiddlewarearray-%E2%87%92-array)
-  * [dictionaryKeyStartsWithPath(dictionary, path) ⇒ Array.&lt;function()&gt;](#dictionarykeystartswithpathdictionary-path-%E2%87%92-arrayltfunctiongt)
-  * [curryObjectMethods(router, urlPath, ...initialMiddleWareFunctions) ⇒ Object](#curryobjectmethodsrouter-urlpath-initialmiddlewarefunctions-%E2%87%92-object)
-  * [buildMiddlewareDictionary(basePath, baseURL, [options]) ⇒ Object.&lt;string, Array.&lt;function()&gt;&gt;](#buildmiddlewaredictionarybasepath-baseurl-options-%E2%87%92-objectltstring-arrayltfunctiongtgt)
-  * [buildRoutes(basePath, baseURL) ⇒ Array.&lt;Array.&lt;string&gt;&gt;](#buildroutesbasepath-baseurl-%E2%87%92-arrayltarrayltstringgtgt)
-  * [composeRoutes(express, routeMappings, [options]) ⇒ Object](#composeroutesexpress-routemappings-options-%E2%87%92-object)
+  * [joinUrlPaths(base, segment) ⇒ string](#joinurlpathsbase-segment-string)
+  * [parseDirectoryPriority(dirName) ⇒ Object](#parsedirectoryprioritydirname-object)
+  * [normalizeMiddlewarePriority(middleware, sourceIndex, sourcePath) ⇒ Array](#normalizemiddlewareprioritymiddleware-sourceindex-sourcepath-array)
+  * [sortMiddlewareFunctions(middlewareArray) ⇒ Array](#sortmiddlewarefunctionsmiddlewarearray-array)
+  * [dictionaryKeyStartsWithPath(dictionary, path) ⇒ Array.&lt;function()&gt;](#dictionarykeystartswithpathdictionary-path-arrayfunction)
+  * [curryObjectMethods(router, urlPath, ...initialMiddleWareFunctions) ⇒ Object](#curryobjectmethodsrouter-urlpath-initialmiddlewarefunctions-object)
+  * [buildMiddlewareDictionary(basePath, baseURL, [options]) ⇒ Object.&lt;string, Array.&lt;function()&gt;&gt;](#buildmiddlewaredictionarybasepath-baseurl-options-objectstring-arrayfunction)
+  * [buildRoutes(basePath, baseURL) ⇒ Array.&lt;Array.&lt;string&gt;&gt;](#buildroutesbasepath-baseurl-arrayarraystring)
+  * [composeRoutes(express, routeMappings, [options]) ⇒ Object](#composeroutesexpress-routemappings-options-object)
 - [Usage](#usage)
 - [CommonJS (CJS) Usage](#commonjs-cjs-usage)
 - [ES Modules (ESM) Usage](#es-modules-esm-usage)
@@ -670,14 +670,14 @@ to all HTTP method calls (get, post, put, etc.) automatically</p>
 <tr>
     <td><a href="#buildMiddlewareDictionary">buildMiddlewareDictionary(basePath, baseURL, [options])</a> ⇒ <code>Object.&lt;string, Array.&lt;function()&gt;&gt;</code></td>
     <td><p>Builds a dictionary of middleware functions from a directory structure
-Recursively scans the given directory for &#39;_middleware.js&#39; files and builds a dictionary
+Recursively scans the given directory for '_middleware.js' files and builds a dictionary
 mapping URL paths to their corresponding middleware functions</p>
 </td>
     </tr>
 <tr>
     <td><a href="#buildRoutes">buildRoutes(basePath, baseURL)</a> ⇒ <code>Array.&lt;Array.&lt;string&gt;&gt;</code></td>
     <td><p>Builds an array of route mappings from a directory structure
-Recursively scans the given directory for &#39;index.js&#39; files and builds an array of
+Recursively scans the given directory for 'index.js' files and builds an array of
 URL paths and their corresponding file paths, converting directory placeholders to Express params</p>
 </td>
     </tr>
@@ -698,19 +698,18 @@ Universal module loader that handles both CommonJS and ESM modules
 Tries CommonJS first, falls back to dynamic import for ESM
 
 **Kind**: global function  
-**Returns**: <code>Promise.&lt;any&gt;</code> \| <code>any</code> - - The loaded module  
+**Returns**: <code>Promise.&lt;any&gt;</code> | <code>any</code> - The loaded module  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | modulePath | <code>string</code> | Path to the module to load |
-
 <a name="isMiddlewareFile"></a>
 
 ### isMiddlewareFile(entry) ⇒ <code>boolean</code>
 Checks if a directory entry is a middleware file
 
 **Kind**: global function  
-**Returns**: <code>boolean</code> - - True if the entry is a file named '_middleware.js'  
+**Returns**: <code>boolean</code> - True if the entry is a file named '_middleware.js'  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -740,11 +739,11 @@ isMiddlewareFile(otherFileEntry); // Returns: false
 Ensures a value is always an array by wrapping non-array values
 
 **Kind**: global function  
-**Returns**: <code>Array</code> - - Wraps the value in an array, or if the input was an array already it will return it as is.  
+**Returns**: <code>Array</code> - Wraps the value in an array, or if the input was an array already it will return it as is.  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| ary | <code>\*</code> | The value to convert to an array |
+| ary | <code>*</code> | The value to convert to an array |
 
 **Example**  
 ```js
@@ -773,7 +772,7 @@ autoBox({ key: 'value' }); // Returns: [{ key: 'value' }]
 Converts URL placeholder syntax [param] to Express parameter syntax :param
 
 **Kind**: global function  
-**Returns**: <code>string</code> - - The URL path with Express-style parameters  
+**Returns**: <code>string</code> - The URL path with Express-style parameters  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -806,7 +805,7 @@ replaceUrlPlaceholders('/products/[category]/[id]/reviews/[reviewId]');
 Checks if a URL path contains a placeholder
 
 **Kind**: global function  
-**Returns**: <code>boolean</code> - - True if the path contains a placeholder  
+**Returns**: <code>boolean</code> - True if the path contains a placeholder  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -886,7 +885,7 @@ Safely joins URL paths without creating double slashes
 Removes trailing slash from base and ensures segment starts with slash
 
 **Kind**: global function  
-**Returns**: <code>string</code> - - The joined path without double slashes  
+**Returns**: <code>string</code> - The joined path without double slashes  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -941,7 +940,7 @@ joinUrlPaths('', '')
 Parses directory name for priority prefix, extracts route name, and detects route type
 
 **Kind**: global function  
-**Returns**: <code>Object</code> - - { priority: number, name: string, hasPrefix: boolean, isDynamic: boolean }  
+**Returns**: <code>Object</code> - { priority: number, name: string, hasPrefix: boolean, isDynamic: boolean }  
 **Note**: Logs warning message to console.info when invalid priority prefix is detected (out of 00-99 range)  
 **Note**: Valid priority range is 00-99; invalid ranges default to priority 50 with hasPrefix: false  
 
@@ -992,7 +991,7 @@ parseDirectoryPriority("x5-invalid")
 Normalizes middleware to priority objects with consistent structure
 
 **Kind**: global function  
-**Returns**: <code>Array</code> - Array of {fn, priority, sourceIndex, sourcePath} objects  
+**Returns**: <code>Array</code> Array of {fn, priority, sourceIndex, sourcePath} objects  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -1027,7 +1026,7 @@ normalizeMiddlewarePriority([corsMiddleware, { fn: authMiddleware, priority: 20 
 Sorts and flattens middleware functions by four-level priority system
 
 **Kind**: global function  
-**Returns**: <code>Array</code> - Array of middleware functions sorted by priority  
+**Returns**: <code>Array</code> Array of middleware functions sorted by priority  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1055,7 +1054,7 @@ Supports both legacy middleware format (plain functions) and priority object for
 with backward compatibility. Priority objects are sorted using the four-level priority system.
 
 **Kind**: global function  
-**Returns**: <code>Array.&lt;function()&gt;</code> - - Array of middleware functions that apply to the path, ordered by priority and path specificity  
+**Returns**: <code>Array.&lt;function()&gt;</code> - Array of middleware functions that apply to the path, ordered by priority and path specificity  
 **Note**: Automatically converts legacy middleware functions to priority objects with default priority 50  
 **Note**: Uses four-level sorting: priority → function name → source index → path specificity  
 
@@ -1127,7 +1126,7 @@ Returns a proxy to the original router that applies the given URL path and middl
 to all HTTP method calls (get, post, put, etc.) automatically
 
 **Kind**: global function  
-**Returns**: <code>Object</code> - - Curried router proxy with pre-configured path and middleware  
+**Returns**: <code>Object</code> - Curried router proxy with pre-configured path and middleware  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1172,7 +1171,7 @@ Recursively scans the given directory for '_middleware.js' files and builds a di
 mapping URL paths to their corresponding middleware functions
 
 **Kind**: global function  
-**Returns**: <code>Object.&lt;string, Array.&lt;function()&gt;&gt;</code> - Dictionary where keys are URL paths and values are arrays of middleware functions  
+**Returns**: <code>Object.&lt;string, Array.&lt;function()&gt;&gt;</code> Dictionary where keys are URL paths and values are arrays of middleware functions  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1228,7 +1227,7 @@ Recursively scans the given directory for 'index.js' files and builds an array o
 URL paths and their corresponding file paths, converting directory placeholders to Express params
 
 **Kind**: global function  
-**Returns**: <code>Array.&lt;Array.&lt;string&gt;&gt;</code> - Array of tuples where first element is URL path and second is file path  
+**Returns**: <code>Array.&lt;Array.&lt;string&gt;&gt;</code> Array of tuples where first element is URL path and second is file path  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1281,7 +1280,7 @@ This is the main function that processes route mappings, builds middleware dicti
 and configures an Express router with all discovered routes and middleware.
 
 **Kind**: global function  
-**Returns**: <code>Object</code> - Configured Express router with applied routes  
+**Returns**: <code>Object</code> Configured Express router with applied routes  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1351,7 +1350,6 @@ const router = composeRoutes(express, [
   router: existingRouter
 });
 ```
-
 <!--END_SECTION:jsdoc-->
 
 ## Usage
@@ -1803,23 +1801,22 @@ This project directly uses the following open-source packages:
 
 ### Development Dependencies
 
-- [@psenger/markdown-fences](https://github.com/psenger/markdown-fences) - MIT License
+- [@eslint/js](https://github.com/eslint/eslint) - MIT License
 - [@rollup/plugin-commonjs](https://github.com/rollup/plugins) - MIT License
 - [@rollup/plugin-node-resolve](https://github.com/rollup/plugins) - MIT License
+- [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) - ISC License
+- [eslint](https://github.com/eslint/eslint) - MIT License
 - [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier) - MIT License
 - [eslint-plugin-jest](https://github.com/jest-community/eslint-plugin-jest) - MIT License
 - [eslint-plugin-prettier](https://github.com/prettier/eslint-plugin-prettier) - MIT License
-- [eslint](https://github.com/eslint/eslint) - MIT License
 - [express](https://github.com/expressjs/express) - MIT License
-- [jest-html-reporters](https://github.com/Hazyzh/jest-html-reporters) - MIT License
+- [globals](https://github.com/sindresorhus/globals) - MIT License
 - [jest](https://github.com/jestjs/jest) - MIT License
+- [jest-html-reporters](https://github.com/Hazyzh/jest-html-reporters) - MIT License
 - [jsdoc](https://github.com/jsdoc/jsdoc) - Apache-2.0 License
-- [license-checker](https://github.com/davglass/license-checker) - BSD-3-Clause License
-- [markdown-toc](https://github.com/jonschlinkert/markdown-toc) - MIT License
 - [prettier](https://github.com/prettier/prettier) - MIT License
-- [rimraf](https://github.com/isaacs/rimraf) - ISC License
+- [rimraf](https://github.com/isaacs/rimraf) - BlueOak-1.0.0 License
 - [rollup](https://github.com/rollup/rollup) - MIT License
-- [standard-version](https://github.com/conventional-changelog/standard-version) - ISC License
 - [supertest](https://github.com/ladjs/supertest) - MIT License
 
 <!--END_SECTION:file:THIRD_PARTY_NOTICES.md-->
