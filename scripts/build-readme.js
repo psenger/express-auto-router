@@ -1,118 +1,64 @@
-const {join} = require('path')
-const {writeFileSync, readFileSync} = require('fs')
+const { readdirSync, readFileSync, writeFileSync } = require('fs')
+const { join } = require('path')
 
-const {generateMarkDownFile} = require('@psenger/markdown-fences')
-const toc = require('markdown-toc')
-const licenseChecker = require('license-checker')
-
+const {
+  generateThirdPartyNotices,
+  injectFileFencePosts,
+  injectJsdocSection,
+  insertToc
+} = require('./doc-utils')
 const StringReplacer = require('./string-replacer')
-const {devDependencies, dependencies, version, description, homepage} = require('../package.json')
+const {
+  devDependencies,
+  dependencies,
+  version,
+  description,
+  homepage
+} = require('../package.json')
 
 const PATHS = {
   root: join(__dirname, '..'),
   thirdPartyNotice: join(__dirname, '..', 'THIRD_PARTY_NOTICES.md'),
   readmeDraft: join(__dirname, '..', '.README.md'),
   readme: join(__dirname, '..', 'README.md'),
-  sourceFiles: join(__dirname, '..', 'src', '*.js')
+  srcDir: join(__dirname, '..', 'src')
 }
 
-const createItemTemplate = ({name, repository, licenses}) =>
-  `\n- [${name}](${repository}) - ${licenses} License`
+const getSourceFiles = () =>
+  readdirSync(PATHS.srcDir)
+    .filter((f) => f.endsWith('.js'))
+    .sort()
+    .map((f) => join(PATHS.srcDir, f))
 
-const createTemplate = (depth = 0, {dependencies = [], developmentDependencies = []} = { dependencies: [], developmentDependencies: [] }) => `
-${'#'.repeat(depth)} Acknowledgments
-
-This project directly uses the following open-source packages:
-
-${'#'.repeat(depth)}# Dependencies
-${dependencies.length ? dependencies.map(createItemTemplate).join('') : '\n- None'}
-
-${'#'.repeat(depth)}# Development Dependencies
-${developmentDependencies.length ? developmentDependencies.map(createItemTemplate).join('') : '\n- None'}
-`
-
-const parseModuleName = key => {
-  if (key.startsWith('@')) {
-    const scopedParts = key.split('@')
-    return `@${scopedParts[1]}`
-  }
-  return key.split('@')[0]
-}
-
-const categorizeModules = (dependenciesObj, devMod, prodMod) => {
-  const categorizedModules = Object
-    .entries(dependenciesObj)
-    .reduce((acc, [key, value]) => {
-      const moduleName = parseModuleName(key)
-      const moduleData = {...value, name: moduleName}
-
-      if (devMod.has(moduleName)) {
-        acc.developmentDependencies[moduleName] = moduleData
-      } else if (prodMod.has(moduleName)) {
-        acc.dependencies[moduleName] = moduleData
-      }
-
-      return acc
-    }, {dependencies: {}, developmentDependencies: {}})
-
-  return {
-    dependencies: Object.values(categorizedModules.dependencies),
-    developmentDependencies: Object.values(categorizedModules.developmentDependencies)
-  }
-}
-
-const initLicenseChecker = (findModules, devModules, prodModules, outputFile) =>
-  new Promise((resolve, reject) => {
-    licenseChecker.init({
-      start: PATHS.root
-    }, (err, packages) => {
-      if (err) return reject(err)
-
-      const results = findModules(packages, devModules, prodModules)
-
-      writeFileSync(outputFile, createTemplate(2, results), {encoding: 'utf8'})
-      resolve(results)
-    })
+const generateReadme = () => {
+  const draft = readFileSync(PATHS.readmeDraft, 'utf8')
+  const withFiles = injectFileFencePosts(draft, PATHS.root)
+  const withJsdoc = injectJsdocSection(withFiles, PATHS.root, getSourceFiles(), {
+    headingDepth: 3
   })
+  const withToc = insertToc(withJsdoc)
 
-const generateReadme = async () => {
-  await generateMarkDownFile(
-    PATHS.readmeDraft,
-    PATHS.readme,
-    PATHS.root,
-    [PATHS.sourceFiles],
-    {'heading-depth': 3}
-  )
-
-  const markdown = readFileSync(PATHS.readme)
-
-  const updatedMarkdown = new StringReplacer( toc.insert( markdown.toString() ) )
+  const updatedMarkdown = new StringReplacer(withToc)
     .replace(/<!-- pkg.homepage -->/, homepage)
     .replace(/<!-- pkg.description -->/, description)
     .replace(/<!-- pkg.version -->/, version)
     .toString()
 
-  await writeFileSync(PATHS.readme, updatedMarkdown, 'utf8')
+  writeFileSync(PATHS.readme, updatedMarkdown, 'utf8')
 }
 
 const run = async () => {
-  const devModulesDirectlyUsed = new Set(Object.keys(devDependencies || {}))
-  const prodModulesDirectlyUsed = new Set(Object.keys(dependencies || {}))
-
-  await initLicenseChecker(
-    categorizeModules,
-    devModulesDirectlyUsed,
-    prodModulesDirectlyUsed,
+  generateThirdPartyNotices(
+    PATHS.root,
+    { dependencies, devDependencies },
     PATHS.thirdPartyNotice
   )
-
-  await generateReadme()
+  generateReadme()
 }
 
-// Error handling
 run()
   .then(() => process.exit(0))
-  .catch(error => {
+  .catch((error) => {
     console.error('Error:', error)
     process.exit(1)
   })

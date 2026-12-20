@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Integration Tests Backward Compatibility Integration Tests Comprehensive Route and HTTP Method Testing for Middleware Priority should return status 200 for delete /api/posts/ 1`] = `
 {
