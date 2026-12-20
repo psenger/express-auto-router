@@ -153,8 +153,11 @@
    npm run build:readme
    npm run build:github-docs
    ```
+   - If anything changes you need to get the changes into the main branch.
+   - create a Pull request from main to publish, approve it and merge, the rest just happens.
 
 5. **Commit version bump and updated docs**
+   - only if you have to ...
    ```bash
    git add .
    git commit -m "chore: release v$(node -p "require('./package.json').version")"
@@ -333,7 +336,7 @@ git log $(git describe --tags --abbrev=0)..HEAD --pretty=format:"%s" | grep -v -
 
 ## How CHANGELOG Generation Works
 
-The `npm run release` command uses **standard-version** (or **release-it**) which automatically generates the CHANGELOG based on your commit messages.
+The `npm run release` command uses **commit-and-tag-version** (the actively maintained fork of `standard-version`) which automatically generates the CHANGELOG based on your commit messages.
 
 ### Conventional Commits Format
 Your commits must follow the Conventional Commits specification:
