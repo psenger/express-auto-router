@@ -1,6 +1,13 @@
 # Changelog
 
-All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
+
+## [1.0.1](https://github.com/psenger/express-auto-router/compare/v1.0.0...v1.0.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** resolve 96 security vulnerabilities across all lockfiles ([#14](https://github.com/psenger/express-auto-router/issues/14)) ([b47e8c8](https://github.com/psenger/express-auto-router/commit/b47e8c8b4f8a1475db77c03d677bc71a74bca752)), closes [#10](https://github.com/psenger/express-auto-router/issues/10) [#12](https://github.com/psenger/express-auto-router/issues/12) [#13](https://github.com/psenger/express-auto-router/issues/13)
 
 ## [1.0.0](https://github.com/psenger/express-auto-router/compare/v0.2.1...v1.0.0) (2025-08-04)
 
