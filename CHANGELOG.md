@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.2](https://github.com/psenger/express-auto-router/compare/v1.0.1...v1.0.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ci:** move coverageThreshold to root Jest config ([127b7fa](https://github.com/psenger/express-auto-router/commit/127b7fa99ecf831679783f9b4e57b43ff2aa5d1a))
+
 ## [1.0.1](https://github.com/psenger/express-auto-router/compare/v1.0.0...v1.0.1) (2026-12-20)
 
 
