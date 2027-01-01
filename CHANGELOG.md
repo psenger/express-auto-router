@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.3](https://github.com/psenger/express-auto-router/compare/v1.0.1...v1.0.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* replace .npmignore with package.json files allowlist ([#22](https://github.com/psenger/express-auto-router/issues/22)) ([#23](https://github.com/psenger/express-auto-router/issues/23)) ([919a5c7](https://github.com/psenger/express-auto-router/commit/919a5c736ec56930dd75d84824bc1ea121d3eff9))
+
 ## [1.0.2](https://github.com/psenger/express-auto-router/compare/v1.0.1...v1.0.2) (2026-12-31)
 
 
