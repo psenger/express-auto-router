@@ -41,6 +41,7 @@ const generateReadme = () => {
     .replace(/<!-- pkg.homepage -->/, homepage)
     .replace(/<!-- pkg.description -->/, description)
     .replace(/<!-- pkg.version -->/, version)
+    .replace(/\(\.\/docs\/assets\//g, '(./assets/')
     .replace(
       /<!--START_SECTION:file:HOWITWORKS\.md-->[\s\S]*?<!--END_SECTION:file:HOWITWORKS\.md-->/g,
       ''

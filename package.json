@@ -26,7 +26,7 @@
     "clean": "npm run clean:dist && npm run clean:coverage && npm run clean:docs",
     "clean:dist": "rimraf dist",
     "clean:coverage": "rimraf coverage",
-    "clean:docs": "rimraf docs/*",
+    "clean:docs": "node -e \"const fs=require('fs'),p=require('path');for(const e of fs.readdirSync('docs'))if(e!=='.gitignore'&&e!=='assets')fs.rmSync(p.join('docs',e),{recursive:true,force:true})\"",
     "lint": "eslint ./src",
     "lint:fix": "eslint ./src --fix",
     "format": "prettier --write \"src/*.js\"",
