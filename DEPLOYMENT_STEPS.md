@@ -3,12 +3,11 @@
 - [Prerequisites](#prerequisites)
 - [Branch Strategy](#branch-strategy)
 - [Development Workflow](#development-workflow)
-  * [Phase 0: Feature Development](#phase-0-feature-development)
-- [Deployment Process](#deployment-process)
-  * [Phase 1: Prepare Release on Development](#phase-1-prepare-release-on-development)
-  * [Phase 2: Promote to Main/Production](#phase-2-promote-to-mainproduction)
-  * [Phase 3: Publish to NPM](#phase-3-publish-to-npm)
-  * [Phase 4: Sync Branches](#phase-4-sync-branches)
+- [Release & Deployment Process](#release--deployment-process)
+  * [Phase 1: Validate on Main](#phase-1-validate-on-main)
+  * [Phase 2: Prepare Release](#phase-2-prepare-release)
+  * [Phase 3: Merge, Tag, and Publish](#phase-3-merge-tag-and-publish)
+  * [Phase 4: Cleanup](#phase-4-cleanup)
 - [Important Notes](#important-notes)
   * [GitHub Pages Setup](#github-pages-setup)
   * [Version Strategy](#version-strategy)
@@ -35,237 +34,175 @@
   ```
 
 ## Branch Strategy
-- `main` - Production branch, tagged releases, source for NPM
-- `dev` - Integration branch for features
-- `feature/*` or `bugfix/*` - Individual work branches (where * is the ticket/issue number or descriptive name)
-- `publish` - Dedicated branch for GitHub Pages documentation
+
+This repository uses **trunk-based development**:
+
+- `main` - Single long-lived branch; always releasable, source for npm packages and release tags (`v*`)
+- `feat/*`, `fix/*`, `chore/*`, `docs/*` - Short-lived work branches created from `main` and merged back via Pull Request
+- `release/v*` - Short-lived release PR branch (if `main` branch protection requires PRs for version bumps)
 
 ## Development Workflow
 
-### Phase 0: Feature Development
-1. **Create ticket/issue** in your project management system (GitHub Issues, Jira, etc.) follow the instructions in [CONTRIBUTING](./CONTRIBUTING.md)
+1. **Create a ticket/issue** in GitHub Issues and follow [CONTRIBUTING](./CONTRIBUTING.md).
 
-2. **Create feature branch from dev**
+2. **Create a short-lived branch from `main`**
    ```bash
-   git checkout dev
-   git pull origin dev
-   git checkout -b feature/TICKET-123-add-new-api
-   # or
-   git checkout -b bugfix/TICKET-456-fix-memory-leak
+   git checkout main
+   git pull origin main
+   git checkout -b feat/123-add-new-api
+   # or fix/456-fix-bug, chore/789-cleanup
    ```
 
-3. **Develop and commit changes**
-   - refer to [Commit Types and CHANGELOG Sections](#commit-types-and-changelog-sections) for suitable prefix values, in this example we use  `feat:`
+3. **Develop and commit using Conventional Commits**
    ```bash
-   # Make your changes
    git add .
-   git commit -m "feat: add new API endpoint (TICKET-123)"
-   # Follow conventional commits for CHANGELOG generation
+   git commit -m "feat: add new API endpoint (#123)"
    ```
 
-4. **Keep branch updated with dev**
+4. **Keep your branch up to date with `main`**
    ```bash
-   git checkout dev
-   git pull origin dev
-   git checkout feature/TICKET-123-add-new-api
-   git merge dev
+   git checkout main
+   git pull origin main
+   git checkout feat/123-add-new-api
+   git merge main
    ```
 
-5. **Create Pull Request to dev**
-  - Push feature branch: `git push origin feature/TICKET-123-add-new-api`
-  - Create PR from feature branch to dev
-  - Link PR to ticket/issue
-  - Request review
-  - Ensure CI passes
+5. **Open a Pull Request to `main`**
+   - Push your branch: `git push -u origin feat/123-add-new-api`
+   - Open a PR targeting `main` and link the issue (`Closes #123`)
+   - Ensure CI passes and request review
+   - Merge to `main` (head branch is deleted automatically)
 
-## Deployment Process
+## Release & Deployment Process
 
-### Phase 1: Prepare Release on Dev Branch
-1. **Merge all approved PRs to `dev`**
-  - Review and approve PRs
-  - Merge PRs (squash or merge commits based on your strategy)
-  - Delete feature branches after merge
+### Phase 1: Validate on Main
 
-2. **Pull latest dev and run full test suite**
+Pull the latest `main` and run the full test suite and package check:
+
+```bash
+git checkout main
+git pull origin main
+
+npm ci
+npm run build
+npm run test:coverage
+npm run test:lint
+
+# Verify tarball contents before releasing
+npm pack --dry-run
+
+# Test CommonJS integration
+cd test/integration-cjs
+npm ci
+npm test
+cd ../..
+
+# Test ESM integration
+cd test/integration-esm
+npm ci
+npm test
+cd ../..
+```
+
+### Phase 2: Prepare Release
+
+Create a short-lived release branch from `main` (if PRs are required on `main`):
+
+```bash
+git checkout -b release/vX.Y.Z main
+```
+
+1. **Preview the release (DRY RUN)**
    ```bash
-   git checkout dev
-   git pull origin dev
-
-   # Run complete test suite
-   npm install
-   npm run build
-   npm run test:coverage
-   npm run test:lint
-
-   # Test CommonJS integration
-   cd test/integration-cjs
-   npm install
-   npm run test
-   cd ../..
-
-   # Test ESM integration
-   cd test/integration-esm
-   npm install
-   npm run test
-   cd ../..
-   ```
-
-3. **Preview and validate the release (DRY RUN)**
-   ```bash
-   # Still on dev branch
-   # Preview what will happen without making changes
    npm run release -- --release-as major --dry-run
-   # or for minor/patch:
+   # or:
    npm run release -- --release-as minor --dry-run
    npm run release -- --release-as patch --dry-run
    ```
 
-   **Review the dry run output for:**
-   - Correct version bump (e.g., 1.5.3 → 2.0.0 for major)
-   - All expected commits appear in CHANGELOG sections
-   - Breaking changes are properly highlighted
-   - No commits are missing or miscategorized
+   Review the dry run output for:
+   - Correct version bump
+   - Expected commits in CHANGELOG sections
+   - Breaking changes clearly highlighted
 
-   **Common issues to check:**
-   - Missing commits? Check commit format: `git log --oneline -10`
-   - Wrong section? Verify commit type: `feat:`, `fix:`, etc.
-   - Breaking changes not showing? Ensure `BREAKING CHANGE:` or `!` is used
-   - Unexpected version? You might have unreleased tags: `git tag -l`
-   - Version in README doesn't match package.json? Rebuild after bump
-
-4. **Execute the actual version bump**
+2. **Execute the version bump**
    ```bash
-   # Still on dev branch - this is where version bumping happens
-   # After validating with dry run, run without --dry-run
-   npm run release -- --release-as major
-
-   # For minor release (new features):
-   npm run release -- --release-as minor
-
-   # For patch release (bug fixes):
-   npm run release -- --release-as patch
+   npm run release -- --release-as patch # or minor / major
    ```
-   This updates: `package.json`, `package-lock.json`, `CHANGELOG.md`, and creates a git tag
+   This updates `package.json`, `package-lock.json`, and `CHANGELOG.md`, commits the bump, and creates a local git tag.
 
-4. **Rebuild documentation with new version**
-   - it is important to do this after the version has been bumped
+3. **Rebuild README with the new version**
    ```bash
    npm run build:readme
-   npm run build:github-docs
-   ```
-   - If anything changes you need to get the changes into the main branch.
-   - create a Pull request from main to publish, approve it and merge, the rest just happens.
-
-5. **Commit version bump and updated docs**
-   - only if you have to ...
-   ```bash
-   git add .
+   git add README.md
    git commit -m "chore: release v$(node -p "require('./package.json').version")"
    ```
 
-6. **Push development with tags**
+4. **Push the release branch and open a PR to `main`**
    ```bash
-   git push origin dev --follow-tags
+   git push -u origin release/vX.Y.Z
    ```
+   Open a PR targeting `main`, ensure CI passes, and merge it.
 
-### Phase 2: Promote to Main/Production
-1. **Create Pull Request from development to main**
-  - Review changes
-  - Ensure CI/CD passes
-  - Merge PR (do NOT squash to preserve commit history)
+### Phase 3: Merge, Tag, and Publish
 
-2. **Switch to main and verify**
+1. **Pull the merged release commit on `main` and tag it**
    ```bash
    git checkout main
    git pull origin main
-   ```
 
-3. **Final validation on main**
-   ```bash
-   npm ci  # Clean install
-   npm run build
-   npm run test:coverage
-   npm run test:lint
+   # If the PR was squash-merged, move the local tag to the merge commit on main:
+   git tag -fa vX.Y.Z -m "chore(release): X.Y.Z" HEAD
+   git push origin vX.Y.Z
    ```
+   Pushing the `v*` tag automatically triggers GitHub Pages deployment via `.github/workflows/docs.yml`.
 
-### Phase 3: Publish to NPM
-1. **Ensure you're on the correct NPM profile**
+2. **Verify npm authentication and publish**
    ```bash
    npmrc public
-   npm whoami  # Verify correct user
-   ```
-
-2. **Publish to NPM**
-   ```bash
+   npm whoami
+   npm pack --dry-run
    npm publish --access public
    ```
 
-3. **Create GitHub Release**
-  - Go to GitHub releases page
-  - Create release from the tag
-  - Copy relevant CHANGELOG entries
-  - Attach any build artifacts if needed
+3. **Create a GitHub Release** (optional)
+   - Create a release from the `vX.Y.Z` tag and copy the relevant `CHANGELOG.md` entry.
 
-### Phase 4: Sync Branches
-1. **Back-merge main to dev**
-   ```bash
-   git checkout dev
-   git pull origin dev
-   git merge origin/main
-   git push origin dev
-   ```
+### Phase 4: Cleanup
 
-2. **Update GitHub Pages documentation on publish branch**
-   ```bash
-   git checkout publish
-   git pull origin publish
-   git merge origin/main
-   git push origin publish
-   ```
-   Note: GitHub Pages will automatically rebuild from the `publish` branch
+Delete any merged local release/feature branches:
 
-3. **Clean up old feature branches**
-   ```bash
-   # Delete merged local branches
-   git branch --merged | grep -v "\*\|main\|dev\|publish" | xargs -n 1 git branch -d
-
-   # Delete remote branches (be careful!)
-   # List them first:
-   git branch -r --merged | grep -v "main\|dev\|publish"
-   ```
+```bash
+git fetch --prune origin
+git branch -d release/vX.Y.Z # or -D if squash-merged
+```
 
 ## Important Notes
 
 ### GitHub Pages Setup
-The `publish` branch is configured as the source for GitHub Pages:
-- Contains the built documentation from `npm run build:github-docs`
-- Updates automatically when you push to the `publish` branch
-- Typically configured in repo Settings → Pages → Source: Deploy from branch → `publish`
-- The docs are available at: `https://yourusername.github.io/yourrepo/`
+Documentation is built and deployed automatically by `.github/workflows/docs.yml` when a `v*` tag is pushed (or via manual `workflow_dispatch`):
+- No separate `publish` branch is required.
+- Ensure repo **Settings → Pages → Source** is set to **GitHub Actions**.
 
 ### Version Strategy
-- **Major** (x.0.0): Breaking API changes
-- **Minor** (1.x.0): New features, backwards compatible
-- **Patch** (1.0.x): Bug fixes, backwards compatible
+- **Major** (`x.0.0`): Breaking API changes
+- **Minor** (`1.x.0`): New features, backwards compatible
+- **Patch** (`1.0.x`): Bug fixes, backwards compatible
 
 ### Pre-release Checklist
-- [ ] All tests passing
-- [ ] Documentation updated
-- [ ] Dry run executed and CHANGELOG preview reviewed
-- [ ] Version bump is appropriate for changes (major/minor/patch)
-- [ ] CHANGELOG.md entries are accurate and complete
-- [ ] Breaking changes clearly documented (for major releases)
-- [ ] All commits follow conventional format
-- [ ] No unreleased tags interfering with version
-- [ ] Peer review completed
-- [ ] Version bump makes sense for the changes
+- [ ] All unit and integration tests passing on `main`
+- [ ] Lint passing (`npm run test:lint`)
+- [ ] `npm pack --dry-run` shows only intended files (`dist/`, `package.json`, `README.md`, `LICENSE`, `CHANGELOG.md`, `THIRD_PARTY_NOTICES.md`)
+- [ ] Dry run executed and `CHANGELOG.md` preview reviewed
+- [ ] Version bump is appropriate (major/minor/patch)
+- [ ] `README.md` rebuilt after version bump
+- [ ] Peer review completed on release PR
 
 ### Rollback Process
 If something goes wrong after publishing:
-1. `npm unpublish <package>@<version>` (within 72 hours)
-2. Revert the merge commit on main
-3. Fix the issue on dev
-4. Start the release process again with a new patch version
+1. Deprecate the bad version: `npm deprecate @psenger/express-auto-router@<version> "Reason; use <new-version>"` (or `npm unpublish` within 72 hours if critical)
+2. Revert the bad commit on `main` via a PR
+3. Release a new patch version from `main`
 
 ### First Release
 For the very first release:
@@ -277,9 +214,9 @@ npm run release -- --first-release
 
 ### Common Issues
 1. **"Working directory not clean"** - Commit or stash changes before release
-2. **"Tag already exists"** - You may need to delete the tag: `git tag -d v1.0.0 && git push origin :v1.0.0`
-3. **"npm ERR! 403"** - Check NPM authentication: `npm whoami`
-4. **Version mismatch** - Ensure package-lock.json is updated: `npm install`
+2. **"Tag already exists"** - Move or delete the local tag: `git tag -d v1.0.0` (and `git push origin :v1.0.0` if already pushed)
+3. **"npm ERR! 403"** - Check npm authentication: `npm whoami`
+4. **Version mismatch** - Ensure `package-lock.json` is updated: `npm install`
 
 ### Validation Commands
 ```bash
@@ -304,42 +241,27 @@ git log $(git describe --tags --abbrev=0)..HEAD --pretty=format:"%s" | grep -v -
 
 ### Version Bump Caveats
 
-1. **Version conflicts**: If you get unexpected version numbers in dry run:
+1. **Version conflicts**: Check existing tags and current version:
    ```bash
-   # Check for existing tags
    git tag -l | sort -V
-
-   # Check current package.json version
    npm pkg get version
+   ```
 
-   # Remove local tags if needed (careful!)
-   git tag -d v2.0.0
-```
-
-2. **Pre-release versions**: If you previously used pre-release versions:
+2. **Pre-release versions**:
    ```bash
-   # Going from 2.0.0-beta.1 to 2.0.0
    npm run release -- --release-as 2.0.0
    ```
 
-3. **Skipping versions**: The tool won't let you skip versions normally:
-   ```bash
-   # Can't go from 1.0.0 to 3.0.0 directly
-   # Use explicit version if absolutely needed:
-   npm run release -- --release-as 3.0.0
-   ```
-
-4. **Wrong commits in CHANGELOG**: Common causes:
-   - Typos in commit type: `feat:` not `feature:` or `Feat:`
-   - Missing colon: `feat add feature` should be `feat: add feature`
+3. **Wrong commits in CHANGELOG**: Common causes:
+   - Typos in commit type (`feat:` not `feature:` or `Feat:`)
+   - Missing colon (`feat add feature` should be `feat: add feature`)
    - Non-conventional commits from before adopting the standard
 
 ## How CHANGELOG Generation Works
 
-The `npm run release` command uses **commit-and-tag-version** (the actively maintained fork of `standard-version`) which automatically generates the CHANGELOG based on your commit messages.
+The `npm run release` command uses **commit-and-tag-version** (the actively maintained fork of `standard-version`) which automatically generates `CHANGELOG.md` from Conventional Commits.
 
 ### Conventional Commits Format
-Your commits must follow the Conventional Commits specification:
 ```
 <type>[optional scope]: <description>
 
@@ -349,17 +271,17 @@ Your commits must follow the Conventional Commits specification:
 ```
 
 ### Commit Types and CHANGELOG Sections
-- `feat:` → Features section
-- `fix:` → Bug Fixes section
+- `feat:` → Features
+- `fix:` → Bug Fixes
 - `perf:` → Performance Improvements
 - `revert:` → Reverts
-- `docs:` → Documentation (usually not included)
-- `style:` → Code style (usually not included)
-- `refactor:` → Code refactoring (usually not included)
-- `test:` → Tests (usually not included)
-- `build:` → Build system (usually not included)
-- `ci:` → CI configuration (usually not included)
-- `chore:` → Chores (usually not included)
+- `docs:` → Documentation (usually excluded)
+- `style:` → Code style (usually excluded)
+- `refactor:` → Code refactoring (usually excluded)
+- `test:` → Tests (usually excluded)
+- `build:` → Build system (usually excluded)
+- `ci:` → CI configuration (usually excluded)
+- `chore:` → Chores (usually excluded)
 
 ### Breaking Changes
 Add `BREAKING CHANGE:` in the commit body or use `!` after the type:
@@ -392,7 +314,7 @@ git commit -m "docs: improve README examples"
 ```
 
 ### Customizing CHANGELOG Generation
-If you need to customize how the CHANGELOG is generated, create a `.versionrc` or `.versionrc.json` file:
+If you need to customize how `CHANGELOG.md` is generated, create a `.versionrc` or `.versionrc.json` file:
 ```json
 {
   "types": [

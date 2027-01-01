@@ -1,7 +1,7 @@
 name: Deploy static site to GitHub Pages
 on:
   push:
-    branches: ["publish"]
+    tags: ["v*"]
   workflow_dispatch:
 permissions:
   contents: read

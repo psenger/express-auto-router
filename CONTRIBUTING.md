@@ -4,8 +4,9 @@ Express-auto-router fruitful.
 
 ## Rules
 
-- Raise a ticket to the feature or bug can be discussed
+- Raise a ticket so the feature or bug can be discussed
 - Pull requests are welcome, but must be accompanied by a ticket approved by the repo owner
+- This repository uses **trunk-based development** on `main` (see [Branching & Pull Requests](#branching--pull-requests))
 - You are expected to add a unit test or two to cover the proposed changes.
 - Please run the tests and make sure tests are all passing before submitting your pull request
 - Do as the Romans do and stick with existing whitespace and formatting conventions (i.e., tabs instead of spaces, etc)
@@ -13,9 +14,24 @@ Express-auto-router fruitful.
   - Don't tamper with or change `.editorconfig` and `.eslintrc`
 - Please consider adding an example under examples/ that demonstrates any new functionality
 
+## Branching & Pull Requests
+
+This project uses **trunk-based development** with `main` as the single long-lived branch:
+
+1. Branch off the latest `main`:
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b feat/<issue-number>-short-description
+   # or fix/, chore/, docs/
+   ```
+2. Keep branches short-lived and commit using [Conventional Commits](#commit-message).
+3. Push your branch and open a Pull Request targeting `main` (link the issue with `Closes #<number>`).
+4. Ensure CI passes and get review before merging (head branches are automatically deleted on merge).
+
 ## Commit Message
 
-This module uses [release-please](https://github.com/googleapis/release-please) which
+This module uses [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) which
 needs commit messages to look like the following [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 
 ### Basic Format
