@@ -82,8 +82,8 @@
     <rect x="0" y="0" width="48" height="28" rx="5" fill="#111318"/>
     <text x="24" y="19.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="800" fill="#F7F4EC">JS</text>
 
-    <rect x="58" y="0" width="160" height="28" rx="5" fill="#1D4ED8"/>
-    <text x="138" y="19.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.9">@PSENGER/PKG</text>
+    <rect x="58" y="0" width="252" height="28" rx="5" fill="#1D4ED8"/>
+    <text x="184" y="19.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.9">CONVENTION OVER CONFIG</text>
 
     <!-- Stacked title -->
     <text x="0" y="128" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="84" font-weight="800" fill="#111318" letter-spacing="-3.2">express-</text>
@@ -91,8 +91,8 @@
     <text x="0" y="304" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="84" font-weight="800" fill="#111318" letter-spacing="-3.2">router</text>
 
     <!-- Short sharp tagline -->
-    <text x="0" y="362" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="25" font-weight="500" fill="#3F424A">File-system routing &amp; cascading</text>
-    <text x="0" y="394" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="25" font-weight="500" fill="#3F424A">middleware for Express.js.</text>
+    <text x="0" y="362" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#111318">No route configs to wire up.</text>
+    <text x="0" y="394" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="24" font-weight="400" fill="#3F424A">Your folder tree is the Express router.</text>
 
     <!-- Swiss legend rule -->
     <line x1="0" y1="432" x2="518" y2="432" stroke="#111318" stroke-width="3"/>
