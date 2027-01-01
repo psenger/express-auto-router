@@ -5,6 +5,13 @@
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
   "type": "commonjs",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
   "scripts": {
     "build": "rollup -c rollup.config.js",
     "build:watch": "rollup -c rollup.config.mjs -w",

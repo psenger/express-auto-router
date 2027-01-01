@@ -10,6 +10,7 @@
 .DS_Store
 .cache
 .cache/
+.claude/settings.local.json
 .cursor
 .docusaurus
 .dynamodb/
