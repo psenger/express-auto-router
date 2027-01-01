@@ -1,105 +1,114 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="express-auto-router GitHub social preview">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090e1a"/>
-      <stop offset="50%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#112038"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#818cf8"/>
-    </linearGradient>
-    <radialGradient id="glowTL" cx="18%" cy="18%" r="55%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowBR" cx="84%" cy="82%" r="55%">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    <pattern id="paperDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#111318" fill-opacity="0.065"/>
     </pattern>
   </defs>
 
-  <!-- Background -->
-  <rect width="1280" height="640" fill="url(#bg)"/>
-  <rect width="1280" height="640" fill="url(#grid)"/>
-  <rect width="1280" height="640" fill="url(#glowTL)"/>
-  <rect width="1280" height="640" fill="url(#glowBR)"/>
+  <!-- Warm archival paper background -->
+  <rect width="1280" height="640" fill="#F7F4EC"/>
+  <rect width="1280" height="640" fill="url(#paperDots)"/>
 
-  <!-- Top & bottom accent bars -->
-  <rect x="0" y="0" width="1280" height="8" fill="url(#accent)"/>
-  <rect x="0" y="636" width="1280" height="4" fill="url(#accent)" fill-opacity="0.65"/>
+  <!-- Bold top & left Swiss framing -->
+  <rect x="0" y="0" width="22" height="640" fill="#E63B2E"/>
+  <rect x="22" y="0" width="1258" height="10" fill="#111318"/>
 
-  <!-- Left column: identity -->
-  <g transform="translate(88, 128)">
-    <!-- Logo mark -->
-    <rect x="0" y="0" width="68" height="68" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.6"/>
-    <circle cx="20" cy="22" r="5.5" fill="#38bdf8"/>
-    <circle cx="48" cy="22" r="5.5" fill="#34d399"/>
-    <circle cx="48" cy="46" r="5.5" fill="#818cf8"/>
-    <path d="M25.5 22 H42.5 M20 27.5 V40 A6 6 0 0 0 26 46 H42.5" fill="none" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Full-height stylized transit map (right half) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle architectural zone block behind map -->
+    <rect x="652" y="48" width="580" height="544" rx="18" fill="#EFEAE0" stroke="#111318" stroke-opacity="0.14" stroke-width="2"/>
 
-    <text x="88" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#38bdf8" letter-spacing="1.4">@PSENGER</text>
-    <text x="88" y="56" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="500" fill="#94a3b8">Express.js • Convention over Config</text>
+    <!-- Header label inside map card -->
+    <line x1="652" y1="104" x2="1232" y2="104" stroke="#111318" stroke-opacity="0.12" stroke-width="2"/>
 
-    <text x="0" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="#f8fafc" letter-spacing="-1.6">express-</text>
-    <text x="0" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="url(#accent)" letter-spacing="-1.6">auto-router</text>
-
-    <text x="0" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#cbd5e1">Automatic route &amp; middleware</text>
-    <text x="0" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#cbd5e1">composition from your file system.</text>
-
-    <!-- Pills -->
-    <g transform="translate(0, 366)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600">
-      <rect x="0" y="0" width="166" height="36" rx="18" fill="#0f2937" stroke="#38bdf8" stroke-opacity="0.5"/>
-      <text x="83" y="23" text-anchor="middle" fill="#7dd3fc">Zero Dependencies</text>
-
-      <rect x="180" y="0" width="142" height="36" rx="18" fill="#0d2a24" stroke="#34d399" stroke-opacity="0.5"/>
-      <text x="251" y="23" text-anchor="middle" fill="#6ee7b7">CJS + ESM</text>
-
-      <rect x="336" y="0" width="140" height="36" rx="18" fill="#1e1b3a" stroke="#818cf8" stroke-opacity="0.5"/>
-      <text x="406" y="23" text-anchor="middle" fill="#c7d2fe">MIT License</text>
-    </g>
+    <!-- Route lines -->
+    <!-- Line A (Cobalt): Global Middleware -->
+    <path d="M 696 184 H 856 L 916 244 H 1094 L 1144 194 H 1190" stroke="#1D4ED8" stroke-width="14"/>
+    <!-- Line B (Vermilion): Dynamic Routes -->
+    <path d="M 696 314 H 1030 L 1068 314 H 1190" stroke="#E63B2E" stroke-width="14"/>
+    <!-- Line C (Deep Teal): Priority Routes -->
+    <path d="M 696 444 H 856 L 916 384 H 1044 L 1104 444 H 1190" stroke="#0F766E" stroke-width="14"/>
+    <!-- Line D (Amber): Index fallback spur -->
+    <path d="M 796 184 V 508 H 1030" stroke="#D97706" stroke-width="11"/>
   </g>
 
-  <!-- Right column: code/route mapping card -->
-  <g transform="translate(658, 128)">
-    <rect x="0" y="0" width="536" height="384" rx="20" fill="#020617" fill-opacity="0.88" stroke="#334155" stroke-width="1.5"/>
-    <!-- Title bar -->
-    <circle cx="28" cy="28" r="6.5" fill="#475569"/>
-    <circle cx="50" cy="28" r="6.5" fill="#475569"/>
-    <circle cx="72" cy="28" r="6.5" fill="#475569"/>
-    <text x="98" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="#64748b">file-system → Express routes</text>
-    <line x1="0" y1="56" x2="536" y2="56" stroke="#1e293b" stroke-width="1.2"/>
+  <!-- Map panel title -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="14">
+    <text x="684" y="82" fill="#111318" letter-spacing="1.2">LINE MAP  ·  FS → EXPRESS ROUTER</text>
+    <text x="1200" y="82" text-anchor="end" fill="#6B707B">ZONE 01</text>
+  </g>
 
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15.5">
-      <text x="28" y="98" fill="#cbd5e1" font-weight="600">routes/</text>
+  <!-- Station nodes -->
+  <g>
+    <!-- Interchange capsule at central hub -->
+    <rect x="896" y="226" width="40" height="176" rx="20" fill="#F7F4EC" stroke="#111318" stroke-width="6"/>
+    <circle cx="916" cy="246" r="5.5" fill="#1D4ED8"/>
+    <circle cx="916" cy="314" r="5.5" fill="#E63B2E"/>
+    <circle cx="916" cy="384" r="5.5" fill="#0F766E"/>
 
-      <text x="44" y="138" fill="#fbbf24">_middleware.js</text>
-      <text x="278" y="138" fill="#475569">→</text>
-      <text x="304" y="138" fill="#94a3b8">global middleware</text>
+    <!-- Entry stations -->
+    <circle cx="796" cy="184" r="11" fill="#F7F4EC" stroke="#111318" stroke-width="5"/>
+    <circle cx="796" cy="314" r="11" fill="#F7F4EC" stroke="#111318" stroke-width="5"/>
+    <circle cx="796" cy="444" r="11" fill="#F7F4EC" stroke="#111318" stroke-width="5"/>
 
-      <text x="44" y="180" fill="#7dd3fc">users/</text>
-      <text x="108" y="180" fill="#e2e8f0">index.js</text>
-      <text x="278" y="180" fill="#475569">→</text>
-      <text x="304" y="180" fill="#34d399">GET /users/</text>
+    <!-- Exit stations -->
+    <circle cx="1152" cy="194" r="10.5" fill="#F7F4EC" stroke="#111318" stroke-width="5"/>
+    <circle cx="1152" cy="314" r="10.5" fill="#F7F4EC" stroke="#111318" stroke-width="5"/>
+    <circle cx="1152" cy="444" r="10.5" fill="#F7F4EC" stroke="#111318" stroke-width="5"/>
 
-      <text x="44" y="222" fill="#7dd3fc">users/[id]/</text>
-      <text x="152" y="222" fill="#e2e8f0">index.js</text>
-      <text x="278" y="222" fill="#475569">→</text>
-      <text x="304" y="222" fill="#34d399">GET /users/:id/</text>
+    <!-- Amber spur terminus -->
+    <rect x="1018" y="497" width="22" height="22" rx="4" fill="#D97706" stroke="#111318" stroke-width="3.5"/>
+  </g>
 
-      <text x="44" y="264" fill="#c4b5fd">10-health/</text>
-      <text x="142" y="264" fill="#e2e8f0">index.js</text>
-      <text x="278" y="264" fill="#475569">→</text>
-      <text x="304" y="264" fill="#34d399">GET /health/</text>
+  <!-- Station labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="14">
+    <text x="796" y="158" text-anchor="middle" fill="#1D4ED8">_middleware.js</text>
+    <rect x="742" y="271" width="108" height="22" rx="4" fill="#EFEAE0"/>
+    <text x="796" y="287" text-anchor="middle" fill="#E63B2E">users/[id]/</text>
+    <rect x="746" y="401" width="100" height="22" rx="4" fill="#EFEAE0"/>
+    <text x="796" y="417" text-anchor="middle" fill="#0F766E">10-health/</text>
 
-      <line x1="28" y1="296" x2="508" y2="296" stroke="#1e293b" stroke-width="1"/>
+    <text x="1152" y="168" text-anchor="middle" fill="#111318">.use(global)</text>
+    <text x="1152" y="288" text-anchor="middle" fill="#111318">/users/:id/</text>
+    <text x="1152" y="418" text-anchor="middle" fill="#111318">/health/</text>
 
-      <text x="28" y="330" fill="#64748b">// Hierarchical, deterministic ordering</text>
-      <text x="28" y="356" fill="#94a3b8">app.<tspan fill="#38bdf8">use</tspan>(<tspan fill="#34d399">await</tspan> compose(<tspan fill="#fde68a">'./routes'</tspan>))</text>
+    <text x="916" y="428" text-anchor="middle" fill="#111318" font-size="12">routes/</text>
+    <text x="1030" y="548" text-anchor="middle" fill="#92400E" font-size="13">index.js  →  GET /</text>
+  </g>
+
+  <!-- Left column: bold Swiss poster typography -->
+  <g transform="translate(76, 86)">
+    <!-- Line badges -->
+    <rect x="0" y="0" width="48" height="28" rx="5" fill="#111318"/>
+    <text x="24" y="19.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="800" fill="#F7F4EC">JS</text>
+
+    <rect x="58" y="0" width="160" height="28" rx="5" fill="#1D4ED8"/>
+    <text x="138" y="19.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.9">@PSENGER/PKG</text>
+
+    <!-- Stacked title -->
+    <text x="0" y="128" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="84" font-weight="800" fill="#111318" letter-spacing="-3.2">express-</text>
+    <text x="0" y="216" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="84" font-weight="800" fill="#E63B2E" letter-spacing="-3.2">auto-</text>
+    <text x="0" y="304" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="84" font-weight="800" fill="#111318" letter-spacing="-3.2">router</text>
+
+    <!-- Short sharp tagline -->
+    <text x="0" y="362" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="25" font-weight="500" fill="#3F424A">File-system routing &amp; cascading</text>
+    <text x="0" y="394" font-family="'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif" font-size="25" font-weight="500" fill="#3F424A">middleware for Express.js.</text>
+
+    <!-- Swiss legend rule -->
+    <line x1="0" y1="432" x2="518" y2="432" stroke="#111318" stroke-width="3"/>
+
+    <g transform="translate(0, 468)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#111318">
+      <rect x="0" y="-12" width="16" height="16" rx="3" fill="#1D4ED8"/>
+      <text x="24" y="1">MIDDLEWARE</text>
+
+      <rect x="138" y="-12" width="16" height="16" rx="3" fill="#E63B2E"/>
+      <text x="162" y="1">DYNAMIC</text>
+
+      <rect x="252" y="-12" width="16" height="16" rx="3" fill="#0F766E"/>
+      <text x="276" y="1">PRIORITY</text>
+
+      <rect x="372" y="-12" width="16" height="16" rx="3" fill="#D97706"/>
+      <text x="396" y="1">ZERO DEPS</text>
     </g>
   </g>
 </svg>
